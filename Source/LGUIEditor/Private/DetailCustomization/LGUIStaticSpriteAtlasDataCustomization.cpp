@@ -82,15 +82,15 @@ void FLGUIStaticSpriteAtlasDataCustomization::CustomizeDetails(IDetailLayoutBuil
 	if (TextureMipDataBufferSize_mb >= 1)
 	{
 		DisplyTextureMipDataBufferSize = FString::Printf(TEXT("%d.%d mb")
-			, FMath::FloorToInt(TextureMipDataBufferSize_mb)
-			, FMath::RoundToInt(FMath::Fractional(TextureMipDataBufferSize_mb) * 100)
+			, (int32)FMath::FloorToInt(TextureMipDataBufferSize_mb)
+			, (int32)FMath::RoundToInt(FMath::Fractional(TextureMipDataBufferSize_mb) * 100)
 		);
 	}
 	else if (TextureMipDataBufferSize_kb >= 1)
 	{
 		DisplyTextureMipDataBufferSize = FString::Printf(TEXT("%d.%d kb")
-			, FMath::FloorToInt(TextureMipDataBufferSize_kb)
-			, FMath::RoundToInt(FMath::Fractional(TextureMipDataBufferSize_kb) * 100)
+			, (int32)FMath::FloorToInt(TextureMipDataBufferSize_kb)
+			, (int32)FMath::RoundToInt(FMath::Fractional(TextureMipDataBufferSize_kb) * 100)
 		);
 	}
 	else

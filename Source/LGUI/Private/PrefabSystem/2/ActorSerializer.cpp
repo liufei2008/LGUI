@@ -521,7 +521,7 @@ FString ActorSerializer::GetValueAsString(const FLGUIPropertyData &ItemPropertyD
 	case ELGUIPropertyType::PT_int64:
 	{
 		auto value = BitConverter::ToInt64(ItemPropertyData.Data, bitConvertSuccess);
-		return FString::Printf(TEXT("%i"), value);
+		return FString::Printf(TEXT("%lld"), value);
 	}
 	break;
 
@@ -546,7 +546,7 @@ FString ActorSerializer::GetValueAsString(const FLGUIPropertyData &ItemPropertyD
 	case ELGUIPropertyType::PT_uint64:
 	{
 		auto value = BitConverter::ToUInt64(ItemPropertyData.Data, bitConvertSuccess);
-		return FString::Printf(TEXT("%u"), value);
+		return FString::Printf(TEXT("%llu"), value);
 	}
 	break;
 

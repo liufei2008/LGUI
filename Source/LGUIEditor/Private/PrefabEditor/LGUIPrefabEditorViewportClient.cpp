@@ -18,6 +18,7 @@
 #include "Kismet2/KismetEditorUtilities.h"
 #include "Editor.h"
 #include "PrefabSystem/LGUIPrefabManager.h"
+#include "Misc/EngineVersionComparison.h"
 #include "LGUIPrefabEditorScene.h"
 #include "LGUIPrefabEditor.h"
 #include "MouseDeltaTracker.h"
@@ -261,6 +262,8 @@ void FLGUIPrefabEditorViewportClient::Draw(const FSceneView* View, FPrimitiveDra
 		GUnrealEd->DrawComponentVisualizers(View, PDI);
 	}
 
+	//DrawParticleSystemHelpers was removed from Engine in UE5.9, so we guard it to keep compatibility with older engine versions.
+#if UE_VERSION_OLDER_THAN(5, 9, 0)
 	if (GEditor->bDrawParticleHelpers == true)
 	{
 		if (View->Family->EngineShowFlags.Game)
@@ -269,6 +272,7 @@ void FLGUIPrefabEditorViewportClient::Draw(const FSceneView* View, FPrimitiveDra
 			DrawParticleSystemHelpers(View, PDI);
 		}
 	}
+#endif
 
 	Mark.Pop();
 }
