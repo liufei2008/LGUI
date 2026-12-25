@@ -607,7 +607,6 @@ bool UUISelectableComponent::OnNavigate_Implementation(ELGUINavigationDirection 
 	default:
 	case ELGUINavigationDirection::None:
 		return false;
-		break;
 	case ELGUINavigationDirection::Left:
 		Selectable = FindSelectableOnLeft();
 		break;

@@ -105,11 +105,9 @@ float UUILayoutElement::GetConstantSize_Implementation(ELayoutElementSizeType ty
 		}
 		return ConstantSize;
 	}
-		break;
 	default:
 	case EUILayoutElement_ConstantSizeType::UseCustomSize:
 		return ConstantSize;
-		break;
 	}
 }
 float UUILayoutElement::GetRatioSize_Implementation(ELayoutElementSizeType type)const

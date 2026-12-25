@@ -567,7 +567,6 @@ bool UUITextInputComponent::IsValidChar(TCHAR c)
 	{
 	case ELGUITextInputType::Standard:
 		return true;
-		break;
 	case ELGUITextInputType::IntegerNumber:
 	{
 		if (c >= '0' && c <= '9')
@@ -590,7 +589,6 @@ bool UUITextInputComponent::IsValidChar(TCHAR c)
 		}
 		return false;
 	}
-		break;
 	case ELGUITextInputType::DecimalNumber:
 	{
 		if (c >= '0' && c <= '9')
@@ -635,7 +633,6 @@ bool UUITextInputComponent::IsValidChar(TCHAR c)
 		}
 		return false;
 	}
-		break;
 	case ELGUITextInputType::Alphanumeric:
 	{
 		if (c >= 'A' && c <= 'Z') return true;
@@ -643,7 +640,6 @@ bool UUITextInputComponent::IsValidChar(TCHAR c)
 		if (c >= '0' && c <= '9') return true;
 		return false;
 	}
-	break;
 	case ELGUITextInputType::EmailAddress:
 	{
 		if (c >= 'A' && c <= 'Z') return true;
@@ -669,11 +665,9 @@ bool UUITextInputComponent::IsValidChar(TCHAR c)
 		}
 		return false;
 	}
-	break;
 	case ELGUITextInputType::Password:
 		//handled when UpdateUITextComponent
 		return true;
-		break;
 	case ELGUITextInputType::CustomFunction:
 	{
 		if (CustomInputTypeFunction.IsBound())
@@ -696,7 +690,6 @@ bool UUITextInputComponent::IsValidChar(TCHAR c)
 			return true;
 		}
 	}
-		break;
 	case ELGUITextInputType::Custom:
 	{
 		if (IsValid(CustomValidation))
@@ -719,7 +712,6 @@ bool UUITextInputComponent::IsValidChar(TCHAR c)
 			return true;
 		}
 	}
-	break;
 	}
 	////new line and tab
 	//if (c == '\n' || c == '\t')
@@ -1917,13 +1909,10 @@ EKeyboardType UUITextInputComponent::FVirtualKeyboardEntry::GetVirtualKeyboardTy
 	default:
 	case ELGUITextInputType::Standard:
 		return EKeyboardType::Keyboard_Default;
-		break;
 	case ELGUITextInputType::Password:
 		return EKeyboardType::Keyboard_Password;
-		break;
 	case ELGUITextInputType::DecimalNumber:
 		return EKeyboardType::Keyboard_Number;
-		break;
 	}
 }
 FVirtualKeyboardOptions UUITextInputComponent::FVirtualKeyboardEntry::GetVirtualKeyboardOptions() const

@@ -300,7 +300,6 @@ public:
 
 			return NewSectionProxy;
 		}
-		break;
 		case ELGUIRenderSectionType::PostProcess:
 		{
 			auto SrcSection = static_cast<FLGUIPostProcessSection*>(InSrcSection);
@@ -314,7 +313,6 @@ public:
 
 			return NewSectionProxy;
 		}
-		break;
 		case ELGUIRenderSectionType::ChildCanvas:
 		{
 			auto SrcSection = static_cast<FLGUIChildCanvasSection*>(InSrcSection);
@@ -335,7 +333,6 @@ public:
 
 			return NewSectionProxy;
 		}
-		break;
 		}
 		check(0);
 		return nullptr;

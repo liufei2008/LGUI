@@ -145,7 +145,6 @@ namespace LGUIPrefabSystem
 			Object = asset;
 			return true;
 		}
-		break;
 		case LGUIPrefabSystem::EObjectType::Asset:
 		{
 			int32 id = -1;
@@ -154,7 +153,6 @@ namespace LGUIPrefabSystem
 			Object = asset;
 			return true;
 		}
-		break;
 		case LGUIPrefabSystem::EObjectType::Function:
 		{
 			int32 OuterClasstId = -1;

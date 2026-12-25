@@ -347,16 +347,12 @@ bool UUIBatchMeshRenderable::LineTraceUI(FHitResult& OutHit, const FVector& Star
 	default:
 	case EUIRenderableRaycastType::Rect:
 		return LineTraceUIRect(OutHit, Start, End);
-		break;
 	case EUIRenderableRaycastType::Mesh:
 		return LineTraceUIGeometry(geometry.Get(), OutHit, Start, End);
-		break;
 	case EUIRenderableRaycastType::VisiblePixel:
 		return LineTraceVisiblePixel(VisiblePixelThreadhold, OutHit, Start, End);
-		break;
 	case EUIRenderableRaycastType::Custom:
 		return LineTraceUICustom(OutHit, Start, End);
-		break;
 	}
 }
 bool UUIBatchMeshRenderable::LineTraceVisiblePixel(float InAlphaThreshold, FHitResult& OutHit, const FVector& Start, const FVector& End)

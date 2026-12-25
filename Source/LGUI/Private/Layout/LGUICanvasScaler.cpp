@@ -607,13 +607,11 @@ FVector2D ULGUICanvasScaler::ConvertPositionFromViewportToLGUICanvas(const FVect
 	{
 		return FVector2D(position.X, ViewportSize.Y - position.Y);
 	}
-	break;
 	case ELGUICanvasScaleMode::ScaleWithScreenSize:
 	{
 		if (!Canvas.IsValid())return position;
 		return FVector2D(position.X, ViewportSize.Y - position.Y) / Canvas->canvasScale;
 	}
-	break;
 	}
 }
 FVector2D ULGUICanvasScaler::ConvertPositionFromLGUICanvasToViewport(const FVector2D& position)const
@@ -625,13 +623,11 @@ FVector2D ULGUICanvasScaler::ConvertPositionFromLGUICanvasToViewport(const FVect
 	{
 		return FVector2D(position.X, ViewportSize.Y - position.Y);
 	}
-	break;
 	case ELGUICanvasScaleMode::ScaleWithScreenSize:
 	{
 		if (!Canvas.IsValid())return position;
 		return FVector2D(position.X * Canvas->canvasScale, ViewportSize.Y - position.Y * Canvas->canvasScale);
 	}
-	break;
 	}
 }
 bool ULGUICanvasScaler::Project3DToScreen(const FVector& Position3D, FVector2D& OutPosition2D)const

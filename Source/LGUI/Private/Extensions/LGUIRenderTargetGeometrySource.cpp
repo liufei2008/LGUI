@@ -762,12 +762,10 @@ bool ULGUIRenderTargetGeometrySource::GetPhysicsTriMeshData(struct FTriMeshColli
 		CollisionData->bFastCook = true;
 		return true;
 	}
-	break;
 	case ELGUIRenderTargetGeometryMode::StaticMesh:
 	{
 		return false;
 	}
-	break;
 	}
 	return false;
 }
@@ -1233,16 +1231,13 @@ float ULGUIRenderTargetGeometrySource::ComputeComponentWidth() const
 	{
 	default:
 		return 0.0f;
-		break;
 	case ELGUIRenderTargetGeometryMode::Plane:
 		return RenderTargetSize.X;
-		break;
 
 	case ELGUIRenderTargetGeometryMode::Cylinder:
 		const float ArcAngleRadians = FMath::DegreesToRadians(CylinderArcAngle);
 		const float Radius = RenderTargetSize.X / ArcAngleRadians;
 		return 2.0f * Radius * FMath::Sin(0.5f * ArcAngleRadians);
-		break;
 	}
 }
 
@@ -1253,11 +1248,9 @@ float ULGUIRenderTargetGeometrySource::ComputeComponentHeight() const
 	{
 	default:
 		return 0.0f;
-		break;
 	case ELGUIRenderTargetGeometryMode::Plane:
 	case ELGUIRenderTargetGeometryMode::Cylinder:
 		return RenderTargetSize.Y;
-		break;
 	}
 }
 
@@ -1268,16 +1261,13 @@ float ULGUIRenderTargetGeometrySource::ComputeComponentThickness() const
 	{
 	default:
 		return 0.0f;
-		break;
 	case ELGUIRenderTargetGeometryMode::Plane:
 		return 0.00f;
-		break;
 
 	case ELGUIRenderTargetGeometryMode::Cylinder:
 		const float ArcAngleRadians = FMath::DegreesToRadians(CylinderArcAngle);
 		const float Radius = RenderTargetSize.X / ArcAngleRadians;
 		return Radius * (1.0f - FMath::Cos(0.5f * ArcAngleRadians));
-		break;
 	}
 }
 
@@ -1299,7 +1289,6 @@ bool ULGUIRenderTargetGeometrySource::LineTraceHitUV(const int32& InHitFaceIndex
 
 		return true;
 	}
-	break;
 	case ELGUIRenderTargetGeometryMode::Cylinder:
 	{
 		if (InHitFaceIndex >= 0)

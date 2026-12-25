@@ -972,7 +972,6 @@ void ULGUICanvas::BatchDrawcall_Implement(const FVector2D& InCanvasLeftBottom, c
 		{
 			return true;
 		}
-		break;
 		}
 
 		return false;
@@ -2217,7 +2216,6 @@ bool ULGUICanvas::CalculatePointVisibilityOnClip(const FVector& InWorldPoint)
 	{
 	case ELGUICanvasClipType::None:
 		return true;
-		break;
 	case ELGUICanvasClipType::Rect:
 	{
 		ConditionalCalculateRectRange();
@@ -2260,7 +2258,6 @@ bool ULGUICanvas::CalculatePointVisibilityOnClip(const FVector& InWorldPoint)
 		}
 		return true;
 	}
-	break;
 	case ELGUICanvasClipType::Custom:
 	{
 		auto TempCustomClip = GetActualCustomClip();
@@ -2270,7 +2267,6 @@ bool ULGUICanvas::CalculatePointVisibilityOnClip(const FVector& InWorldPoint)
 		}
 		return false;
 	}
-	break;
 	}
 
 	return true;
