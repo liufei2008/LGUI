@@ -1227,7 +1227,6 @@ TSharedRef<SWidget> FLGUIEventDelegateCustomization::DrawFunctionParameter(TShar
 				]
 			;
 		}
-		break;
 		case ELGUIEventDelegateParameterType::Bool:
 		{
 			ClearReferenceValue(InDataContainerHandle);
@@ -1239,7 +1238,6 @@ TSharedRef<SWidget> FLGUIEventDelegateCustomization::DrawFunctionParameter(TShar
 			ValueHandle->SetOnPropertyValueChanged(FSimpleDelegate::CreateSP(this, &FLGUIEventDelegateCustomization::BoolValueChange, ValueHandle, ParamBufferHandle));
 			return ValueHandle->CreatePropertyValueWidget();
 		}
-		break;
 		case ELGUIEventDelegateParameterType::Float:
 		{
 			ClearReferenceValue(InDataContainerHandle);
@@ -1249,7 +1247,6 @@ TSharedRef<SWidget> FLGUIEventDelegateCustomization::DrawFunctionParameter(TShar
 			ValueHandle->SetOnPropertyValueChanged(FSimpleDelegate::CreateSP(this, &FLGUIEventDelegateCustomization::FloatValueChange, ValueHandle, ParamBufferHandle));
 			return ValueHandle->CreatePropertyValueWidget();
 		}
-		break;
 		case ELGUIEventDelegateParameterType::Double:
 		{
 			ClearReferenceValue(InDataContainerHandle);
@@ -1259,7 +1256,6 @@ TSharedRef<SWidget> FLGUIEventDelegateCustomization::DrawFunctionParameter(TShar
 			ValueHandle->SetOnPropertyValueChanged(FSimpleDelegate::CreateSP(this, &FLGUIEventDelegateCustomization::DoubleValueChange, ValueHandle, ParamBufferHandle));
 			return ValueHandle->CreatePropertyValueWidget();
 		}
-		break;
 		case ELGUIEventDelegateParameterType::Int8:
 		{
 			ClearReferenceValue(InDataContainerHandle);
@@ -1269,7 +1265,6 @@ TSharedRef<SWidget> FLGUIEventDelegateCustomization::DrawFunctionParameter(TShar
 			ValueHandle->SetOnPropertyValueChanged(FSimpleDelegate::CreateSP(this, &FLGUIEventDelegateCustomization::Int8ValueChange, ValueHandle, ParamBufferHandle));
 			return ValueHandle->CreatePropertyValueWidget();
 		}
-		break;
 		case ELGUIEventDelegateParameterType::UInt8:
 		{
 			ClearReferenceValue(InDataContainerHandle);
@@ -1301,7 +1296,6 @@ TSharedRef<SWidget> FLGUIEventDelegateCustomization::DrawFunctionParameter(TShar
 				return ValueHandle->CreatePropertyValueWidget();
 			}
 		}
-		break;
 		case ELGUIEventDelegateParameterType::Int16:
 		{
 			ClearReferenceValue(InDataContainerHandle);
@@ -1311,7 +1305,6 @@ TSharedRef<SWidget> FLGUIEventDelegateCustomization::DrawFunctionParameter(TShar
 			ValueHandle->SetOnPropertyValueChanged(FSimpleDelegate::CreateSP(this, &FLGUIEventDelegateCustomization::Int16ValueChange, ValueHandle, ParamBufferHandle));
 			return ValueHandle->CreatePropertyValueWidget();
 		}
-		break;
 		case ELGUIEventDelegateParameterType::UInt16:
 		{
 			ClearReferenceValue(InDataContainerHandle);
@@ -1321,7 +1314,6 @@ TSharedRef<SWidget> FLGUIEventDelegateCustomization::DrawFunctionParameter(TShar
 			ValueHandle->SetOnPropertyValueChanged(FSimpleDelegate::CreateSP(this, &FLGUIEventDelegateCustomization::UInt16ValueChange, ValueHandle, ParamBufferHandle));
 			return ValueHandle->CreatePropertyValueWidget();
 		}
-		break;
 		case ELGUIEventDelegateParameterType::Int32:
 		{
 			ClearReferenceValue(InDataContainerHandle);
@@ -1331,7 +1323,6 @@ TSharedRef<SWidget> FLGUIEventDelegateCustomization::DrawFunctionParameter(TShar
 			ValueHandle->SetOnPropertyValueChanged(FSimpleDelegate::CreateSP(this, &FLGUIEventDelegateCustomization::Int32ValueChange, ValueHandle, ParamBufferHandle));
 			return ValueHandle->CreatePropertyValueWidget();
 		}
-		break;
 		case ELGUIEventDelegateParameterType::UInt32:
 		{
 			ClearReferenceValue(InDataContainerHandle);
@@ -1341,7 +1332,6 @@ TSharedRef<SWidget> FLGUIEventDelegateCustomization::DrawFunctionParameter(TShar
 			ValueHandle->SetOnPropertyValueChanged(FSimpleDelegate::CreateSP(this, &FLGUIEventDelegateCustomization::UInt32ValueChange, ValueHandle, ParamBufferHandle));
 			return ValueHandle->CreatePropertyValueWidget();
 		}
-		break;
 		case ELGUIEventDelegateParameterType::Int64:
 		{
 			ClearReferenceValue(InDataContainerHandle);
@@ -1351,7 +1341,6 @@ TSharedRef<SWidget> FLGUIEventDelegateCustomization::DrawFunctionParameter(TShar
 			ValueHandle->SetOnPropertyValueChanged(FSimpleDelegate::CreateSP(this, &FLGUIEventDelegateCustomization::Int64ValueChange, ValueHandle, ParamBufferHandle));
 			return ValueHandle->CreatePropertyValueWidget();
 		}
-		break;
 		case ELGUIEventDelegateParameterType::UInt64:
 		{
 			ClearReferenceValue(InDataContainerHandle);
@@ -1361,7 +1350,6 @@ TSharedRef<SWidget> FLGUIEventDelegateCustomization::DrawFunctionParameter(TShar
 			ValueHandle->SetOnPropertyValueChanged(FSimpleDelegate::CreateSP(this, &FLGUIEventDelegateCustomization::UInt64ValueChange, ValueHandle, ParamBufferHandle));
 			return ValueHandle->CreatePropertyValueWidget();
 		}
-		break;
 		case ELGUIEventDelegateParameterType::Vector2:
 		{
 			ClearReferenceValue(InDataContainerHandle);
@@ -1388,7 +1376,6 @@ TSharedRef<SWidget> FLGUIEventDelegateCustomization::DrawFunctionParameter(TShar
 				]
 			;
 		}
-		break;
 		case ELGUIEventDelegateParameterType::Vector3:
 		{
 			ClearReferenceValue(InDataContainerHandle);
@@ -1419,7 +1406,6 @@ TSharedRef<SWidget> FLGUIEventDelegateCustomization::DrawFunctionParameter(TShar
 				]
 			;
 		}
-		break;
 		case ELGUIEventDelegateParameterType::Vector4:
 		{
 			ClearReferenceValue(InDataContainerHandle);
@@ -1454,7 +1440,6 @@ TSharedRef<SWidget> FLGUIEventDelegateCustomization::DrawFunctionParameter(TShar
 				]
 			;
 		}
-		break;
 		case ELGUIEventDelegateParameterType::Color:
 		{
 			ClearReferenceValue(InDataContainerHandle);
@@ -1492,7 +1477,6 @@ TSharedRef<SWidget> FLGUIEventDelegateCustomization::DrawFunctionParameter(TShar
 				];
 			;
 		}
-		break;
 		case ELGUIEventDelegateParameterType::LinearColor:
 		{
 			ClearReferenceValue(InDataContainerHandle);
@@ -1526,7 +1510,6 @@ TSharedRef<SWidget> FLGUIEventDelegateCustomization::DrawFunctionParameter(TShar
 				];
 			;
 		}
-		break;
 		case ELGUIEventDelegateParameterType::Quaternion:
 		{
 			ClearReferenceValue(InDataContainerHandle);
@@ -1561,7 +1544,6 @@ TSharedRef<SWidget> FLGUIEventDelegateCustomization::DrawFunctionParameter(TShar
 				]
 			;
 		}
-		break;
 		case ELGUIEventDelegateParameterType::String:
 		{
 			ClearReferenceValue(InDataContainerHandle);
@@ -1570,7 +1552,6 @@ TSharedRef<SWidget> FLGUIEventDelegateCustomization::DrawFunctionParameter(TShar
 			ValueHandle->SetOnPropertyValueChanged(FSimpleDelegate::CreateSP(this, &FLGUIEventDelegateCustomization::StringValueChange, ValueHandle, ParamBufferHandle));
 			return ValueHandle->CreatePropertyValueWidget();
 		}
-		break;
 		case ELGUIEventDelegateParameterType::Name:
 		{
 			ClearReferenceValue(InDataContainerHandle);
@@ -1621,7 +1602,6 @@ TSharedRef<SWidget> FLGUIEventDelegateCustomization::DrawFunctionParameter(TShar
 					.Font(IDetailLayoutBuilder::GetDetailFont())
 				];
 		}
-		break;
 		case ELGUIEventDelegateParameterType::Object:
 		case ELGUIEventDelegateParameterType::Actor:
 		case ELGUIEventDelegateParameterType::Class:
@@ -1633,7 +1613,6 @@ TSharedRef<SWidget> FLGUIEventDelegateCustomization::DrawFunctionParameter(TShar
 					DrawFunctionReferenceParameter(InDataContainerHandle, InFunctionParameterType, InFunction)
 				];
 		}
-		break;
 		case ELGUIEventDelegateParameterType::Rotator:
 		{
 			ClearReferenceValue(InDataContainerHandle);
@@ -1664,7 +1643,6 @@ TSharedRef<SWidget> FLGUIEventDelegateCustomization::DrawFunctionParameter(TShar
 				]
 			;
 		}
-		break;
 		}
 	}
 	else
@@ -1696,7 +1674,6 @@ TSharedRef<SWidget> FLGUIEventDelegateCustomization::DrawFunctionReferenceParame
 			.ToolTipText(LOCTEXT("UObjectTips", "UObject only referece asset, dont use for HelperActor"))
 			.OnObjectChanged(this, &FLGUIEventDelegateCustomization::ObjectValueChange, ParamBufferHandle, InDataContainerHandle->GetChildHandle(GET_MEMBER_NAME_CHECKED(FLGUIEventDelegateData, ReferenceObject)), true);
 	}
-	break;
 	case ELGUIEventDelegateParameterType::Actor:
 	{
 		ClearValueBuffer(InDataContainerHandle);
@@ -1707,7 +1684,6 @@ TSharedRef<SWidget> FLGUIEventDelegateCustomization::DrawFunctionReferenceParame
 			.AllowClear(true)
 			.OnObjectChanged(this, &FLGUIEventDelegateCustomization::ObjectValueChange, ParamBufferHandle, InDataContainerHandle->GetChildHandle(GET_MEMBER_NAME_CHECKED(FLGUIEventDelegateData, ReferenceObject)), false);
 	}
-	break;
 	case ELGUIEventDelegateParameterType::Class:
 	{
 		auto MetaClass = ULGUIEventDelegateParameterHelper::GetClassParameterClass(InFunction);
@@ -1721,7 +1697,6 @@ TSharedRef<SWidget> FLGUIEventDelegateCustomization::DrawFunctionReferenceParame
 			.SelectedClass(this, &FLGUIEventDelegateCustomization::GetClassValue, ValueHandle)
 			.OnSetClass(this, &FLGUIEventDelegateCustomization::ClassValueChange, ValueHandle);
 	}
-	break;
 	default:
 		break;
 	}

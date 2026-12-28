@@ -1514,10 +1514,10 @@ void LGUIEditorTools::CreateWorldSpaceUILGUIRenderer_BasicSetup()
 void LGUIEditorTools::CreatePresetEventSystem_BasicSetup()
 {
 	bool haveEventSystem = false;
-	for (TActorIterator<ALGUIEventSystemActor> eventSysActorItr(GetWorldFromSelection()); eventSysActorItr; ++eventSysActorItr)
+	TActorIterator<ALGUIEventSystemActor> eventSysActorItr(GetWorldFromSelection());
+	if (eventSysActorItr)
 	{
 		haveEventSystem = true;
-		break;
 	}
 	if (!haveEventSystem)
 	{
@@ -1639,7 +1639,6 @@ bool LGUIEditorTools::CreateTraceChannel_BasicSetup(ETraceTypeQuery& OutTraceTyp
 			return true;
 		}
 	}
-	break;
 	case ELGUIChannelErrorType::NoLGUIChannel:
 	{
 		auto Message = LOCTEXT("RecommandCreateLGUITraceChannel", "It is recommanded to create a specific trace channel for LGUI, with name \"LGUI\", and default response \"Ignore\".");

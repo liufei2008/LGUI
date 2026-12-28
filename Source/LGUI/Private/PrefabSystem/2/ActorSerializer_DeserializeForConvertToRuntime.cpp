@@ -215,7 +215,6 @@ bool ActorSerializer::LoadCommonPropertyForConvert(FProperty* Property, int item
 					ResultPropertyData.Add(ItemPropertyDataForBuild);
 					return true;
 				}
-				return true;
 			}
 
 			else if (auto interfaceProperty = CastField<FInterfaceProperty>(Property))

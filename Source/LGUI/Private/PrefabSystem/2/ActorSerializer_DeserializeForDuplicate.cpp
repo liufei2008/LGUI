@@ -168,7 +168,6 @@ bool ActorSerializer::RemapActorGuidCommonPropertyForDuplicate(FProperty* Proper
 					}
 					return true;
 				}
-				return true;
 			}
 
 			else if (auto arrProperty = CastField<FArrayProperty>(Property))

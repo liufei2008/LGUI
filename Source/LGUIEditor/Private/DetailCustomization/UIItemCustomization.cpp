@@ -1037,7 +1037,6 @@ FText FUIItemCustomization::GetAnchorLabelText(TSharedRef<IPropertyHandle> Ancho
 			return LOCTEXT("AnchoredLeft", "Left");
 		}
 	}
-	break;
 	case 1://anchored position z, stretch top
 	{
 		if (AnchorMinValue.Y == AnchorMaxValue.Y)
@@ -1049,7 +1048,6 @@ FText FUIItemCustomization::GetAnchorLabelText(TSharedRef<IPropertyHandle> Ancho
 			return LOCTEXT("AnchoredTop", "Top");
 		}
 	}
-	break;
 	case 2://width, stretch right
 	{
 		if (AnchorMinValue.X == AnchorMaxValue.X)
@@ -1061,7 +1059,6 @@ FText FUIItemCustomization::GetAnchorLabelText(TSharedRef<IPropertyHandle> Ancho
 			return LOCTEXT("AnchoredRight", "Right");
 		}
 	}
-	break;
 	case 3://height, stretch bottom
 	{
 		if (AnchorMinValue.Y == AnchorMaxValue.Y)
@@ -1073,7 +1070,6 @@ FText FUIItemCustomization::GetAnchorLabelText(TSharedRef<IPropertyHandle> Ancho
 			return LOCTEXT("AnchoredBottom", "Bottom");
 		}
 	}
-	break;
 	}
 	return LOCTEXT("AnchorEroor", "Error");
 }
@@ -1101,7 +1097,6 @@ FText FUIItemCustomization::GetAnchorLabelTooltipText(TSharedRef<IPropertyHandle
 			return FText::Format(LOCTEXT("AnchoredLeft_Tooltip", "Calculated distance to parent's left anchor point. Related function: {0} / {1}."), FText::FromString(GET_FUNCTION_NAME_STRING_CHECKED(UUIItem, GetAnchorLeft)), FText::FromString(GET_FUNCTION_NAME_STRING_CHECKED(UUIItem, SetAnchorLeft)));
 		}
 	}
-	break;
 	case 1://anchored position y, stretch top
 	{
 		if (AnchorMinValue.Y == AnchorMaxValue.Y)
@@ -1113,7 +1108,6 @@ FText FUIItemCustomization::GetAnchorLabelTooltipText(TSharedRef<IPropertyHandle
 			return FText::Format(LOCTEXT("AnchoredTop_Tooltip", "Calculated distance to parent's top anchor point. Related function: {0} / {1}."), FText::FromString(GET_FUNCTION_NAME_STRING_CHECKED(UUIItem, GetAnchorLeft)), FText::FromString(GET_FUNCTION_NAME_STRING_CHECKED(UUIItem, SetAnchorLeft)));
 		}
 	}
-	break;
 	case 2://width, stretch right
 	{
 		if (AnchorMinValue.X == AnchorMaxValue.X)
@@ -1125,7 +1119,6 @@ FText FUIItemCustomization::GetAnchorLabelTooltipText(TSharedRef<IPropertyHandle
 			return FText::Format(LOCTEXT("AnchoredRight_Tooltip", "Calculated distance to parent's right anchor point. Related function: {0} / {1}."), FText::FromString(GET_FUNCTION_NAME_STRING_CHECKED(UUIItem, GetAnchorLeft)), FText::FromString(GET_FUNCTION_NAME_STRING_CHECKED(UUIItem, SetAnchorLeft)));
 		}
 	}
-	break;
 	case 3://height, stretch bottom
 	{
 		if (AnchorMinValue.Y == AnchorMaxValue.Y)
@@ -1137,7 +1130,6 @@ FText FUIItemCustomization::GetAnchorLabelTooltipText(TSharedRef<IPropertyHandle
 			return FText::Format(LOCTEXT("AnchoredBottom_Tooltip", "Calculated distance to parent's bottom anchor point. Related function: {0} / {0}."), FText::FromString(GET_FUNCTION_NAME_STRING_CHECKED(UUIItem, GetAnchorLeft)), FText::FromString(GET_FUNCTION_NAME_STRING_CHECKED(UUIItem, SetAnchorLeft)));
 		}
 	}
-	break;
 	}
 	return LOCTEXT("AnchorError", "Error");
 }
@@ -1236,7 +1228,6 @@ TOptional<float> FUIItemCustomization::GetAnchorValue(TSharedRef<IPropertyHandle
 		}
 		return TOptional<float>();
 	}
-	break;
 	case 1://anchored position y, stretch top
 	{
 		if (AnchorMinValueAccessResult == FPropertyAccess::Result::Success && AnchorMaxValueAccessResult == FPropertyAccess::Result::Success)
@@ -1284,7 +1275,6 @@ TOptional<float> FUIItemCustomization::GetAnchorValue(TSharedRef<IPropertyHandle
 		}
 		return TOptional<float>();
 	}
-	break;
 	case 2://width, stretch right
 	{
 		if (AnchorMinValueAccessResult == FPropertyAccess::Result::Success && AnchorMaxValueAccessResult == FPropertyAccess::Result::Success)
@@ -1332,7 +1322,6 @@ TOptional<float> FUIItemCustomization::GetAnchorValue(TSharedRef<IPropertyHandle
 		}
 		return TOptional<float>();
 	}
-	break;
 	case 3://height, stretch bottom
 	{
 		if (AnchorMinValueAccessResult == FPropertyAccess::Result::Success && AnchorMaxValueAccessResult == FPropertyAccess::Result::Success)
@@ -1380,7 +1369,6 @@ TOptional<float> FUIItemCustomization::GetAnchorValue(TSharedRef<IPropertyHandle
 		}
 		return TOptional<float>();
 	}
-	break;
 	}
 }
 void FUIItemCustomization::ApplyValueChanged(float Value, TSharedRef<IPropertyHandle> AnchorHandle, int AnchorValueIndex)
@@ -1416,7 +1404,6 @@ void FUIItemCustomization::ApplyValueChanged(float Value, TSharedRef<IPropertyHa
 			}
 		}
 	}
-	break;
 	case 1://anchored position y, stretch top
 	{
 		if (AnchorMinValue.Y == AnchorMaxValue.Y)
@@ -1434,7 +1421,6 @@ void FUIItemCustomization::ApplyValueChanged(float Value, TSharedRef<IPropertyHa
 			}
 		}
 	}
-	break;
 	case 2://width, stretch right
 	{
 		if (AnchorMinValue.X == AnchorMaxValue.X)
@@ -1452,7 +1438,6 @@ void FUIItemCustomization::ApplyValueChanged(float Value, TSharedRef<IPropertyHa
 			}
 		}
 	}
-	break;
 	case 3://height, stretch bottom
 	{
 		if (AnchorMinValue.Y == AnchorMaxValue.Y)
@@ -1470,7 +1455,6 @@ void FUIItemCustomization::ApplyValueChanged(float Value, TSharedRef<IPropertyHa
 			}
 		}
 	}
-	break;
 	}
 
 	auto AnchorProperty = FindFProperty<FProperty>(UUIItem::StaticClass(), GET_MEMBER_NAME_CHECKED(UUIItem, AnchorData));
@@ -1776,7 +1760,6 @@ bool FUIItemCustomization::IsAnchorValueEnable(TSharedRef<IPropertyHandle> Ancho
 			return true;
 		}
 	}
-	break;
 	case 1://anchored position y, stretch top
 	{
 		if (AnchorMinValueAccessResult == FPropertyAccess::Result::Success && AnchorMaxValueAccessResult == FPropertyAccess::Result::Success
@@ -1797,7 +1780,6 @@ bool FUIItemCustomization::IsAnchorValueEnable(TSharedRef<IPropertyHandle> Ancho
 			return true;
 		}
 	}
-	break;
 	case 2://width, stretch right
 	{
 		if (AnchorMinValueAccessResult == FPropertyAccess::Result::Success && AnchorMaxValueAccessResult == FPropertyAccess::Result::Success
@@ -1818,7 +1800,6 @@ bool FUIItemCustomization::IsAnchorValueEnable(TSharedRef<IPropertyHandle> Ancho
 			return true;
 		}
 	}
-	break;
 	case 3://height, stretch bottom
 	{
 		if (AnchorMinValueAccessResult == FPropertyAccess::Result::Success && AnchorMaxValueAccessResult == FPropertyAccess::Result::Success
@@ -1839,7 +1820,6 @@ bool FUIItemCustomization::IsAnchorValueEnable(TSharedRef<IPropertyHandle> Ancho
 			return true;
 		}
 	}
-	break;
 	}
 }
 

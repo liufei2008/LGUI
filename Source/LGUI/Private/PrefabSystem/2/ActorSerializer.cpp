@@ -498,113 +498,95 @@ FString ActorSerializer::GetValueAsString(const FLGUIPropertyData &ItemPropertyD
 		auto value = BitConverter::ToBoolean(ItemPropertyData.Data, bitConvertSuccess);
 		return value ? FString(TEXT("true")) : FString(TEXT("false"));
 	}
-	break;
 
 	case ELGUIPropertyType::PT_int8:
 	{
 		auto value = BitConverter::ToInt8(ItemPropertyData.Data, bitConvertSuccess);
 		return FString::Printf(TEXT("%i"), value);
 	}
-	break;
 	case ELGUIPropertyType::PT_int16:
 	{
 		auto value = BitConverter::ToInt16(ItemPropertyData.Data, bitConvertSuccess);
 		return FString::Printf(TEXT("%i"), value);
 	}
-	break;
 	case ELGUIPropertyType::PT_int32:
 	{
 		auto value = BitConverter::ToInt32(ItemPropertyData.Data, bitConvertSuccess);
 		return FString::Printf(TEXT("%i"), value);
 	}
-	break;
 	case ELGUIPropertyType::PT_int64:
 	{
 		auto value = BitConverter::ToInt64(ItemPropertyData.Data, bitConvertSuccess);
 		return FString::Printf(TEXT("%lld"), value);
 	}
-	break;
 
 	case ELGUIPropertyType::PT_uint8:
 	{
 		auto value = BitConverter::ToUInt8(ItemPropertyData.Data, bitConvertSuccess);
 		return FString::Printf(TEXT("%u"), value);
 	}
-	break;
 	case ELGUIPropertyType::PT_uint16:
 	{
 		auto value = BitConverter::ToUInt16(ItemPropertyData.Data, bitConvertSuccess);
 		return FString::Printf(TEXT("%u"), value);
 	}
-	break;
 	case ELGUIPropertyType::PT_uint32:
 	{
 		auto value = BitConverter::ToUInt32(ItemPropertyData.Data, bitConvertSuccess);
 		return FString::Printf(TEXT("%u"), value);
 	}
-	break;
 	case ELGUIPropertyType::PT_uint64:
 	{
 		auto value = BitConverter::ToUInt64(ItemPropertyData.Data, bitConvertSuccess);
 		return FString::Printf(TEXT("%llu"), value);
 	}
-	break;
 
 	case ELGUIPropertyType::PT_float:
 	{
 		auto value = BitConverter::ToFloat(ItemPropertyData.Data, bitConvertSuccess);
 		return FString::Printf(TEXT("%f"), value);
 	}
-	break;
 	case ELGUIPropertyType::PT_double:
 	{
 		auto value = BitConverter::ToDouble(ItemPropertyData.Data, bitConvertSuccess);
 		return FString::Printf(TEXT("%f"), value);
 	}
-	break;
 
 	case ELGUIPropertyType::PT_Vector2:
 	{
 		auto value = BitConverter::ToVector2(ItemPropertyData.Data, bitConvertSuccess);
 		return FString::Printf(TEXT("X=%f Y=%f"), value.X, value.Y);
 	}
-	break;
 	case ELGUIPropertyType::PT_Vector3:
 	{
 		auto value = BitConverter::ToVector3(ItemPropertyData.Data, bitConvertSuccess);
 		return FString::Printf(TEXT("X=%f Y=%f Z=%f"), value.X, value.Y, value.Z);
 	}
-	break;
 	case ELGUIPropertyType::PT_Vector4:
 	{
 		auto value = BitConverter::ToVector4(ItemPropertyData.Data, bitConvertSuccess);
 		return FString::Printf(TEXT("X=%f Y=%f Z=%f W=%f"), value.X, value.Y, value.Z, value.W);
 	}
-	break;
 	case ELGUIPropertyType::PT_Quat:
 	{
 		auto value = BitConverter::ToQuat(ItemPropertyData.Data, bitConvertSuccess);
 		return FString::Printf(TEXT("X=%f Y=%f Z=%f W=%f"), value.X, value.Y, value.Z, value.W);
 	}
-	break;
 	case ELGUIPropertyType::PT_Color:
 	{
 		auto value = BitConverter::ToColor(ItemPropertyData.Data, bitConvertSuccess);
 		return FString::Printf(TEXT("(R=%i,G=%i,B=%i,A=%i)"), value.R, value.G, value.B, value.A);
 	}
-	break;
 	case ELGUIPropertyType::PT_LinearColor:
 	{
 		auto value = BitConverter::ToLinearColor(ItemPropertyData.Data, bitConvertSuccess);
 		return FString::Printf(TEXT("(R=%f,G=%f,B=%f,A=%f)"), value.R, value.G, value.B, value.A);
 	}
-	break;
 	case ELGUIPropertyType::PT_Rotator:
 	{
 		auto value = BitConverter::ToRotator(ItemPropertyData.Data, bitConvertSuccess);
 		return FString::Printf(TEXT("P=%f Y=%f R=%f"), value.Pitch, value.Yaw, value.Roll);
 	}
-	break;
 
 	case ELGUIPropertyType::PT_Name:
 	{

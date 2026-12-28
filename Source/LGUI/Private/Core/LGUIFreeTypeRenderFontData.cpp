@@ -169,59 +169,54 @@ void ULGUIFreeTypeRenderFontData::InitFreeType()
 	else
 	{
 #if WITH_EDITOR
-		if (true)
+		FString FontFilePathStr = fontFilePath;
+		FontFilePathStr = useRelativeFilePath ? FPaths::ProjectDir() + fontFilePath : fontFilePath;
+		if (!FPaths::FileExists(*FontFilePathStr))
 		{
-			FString FontFilePathStr = fontFilePath;
-			FontFilePathStr = useRelativeFilePath ? FPaths::ProjectDir() + fontFilePath : fontFilePath;
-			if (!FPaths::FileExists(*FontFilePathStr))
+			if (fontBinaryArray.Num() > 0 && !useExternalFileOrEmbedInToUAsset)
 			{
-				if (fontBinaryArray.Num() > 0 && !useExternalFileOrEmbedInToUAsset)
-				{
-					UE_LOG(LGUI, Warning, TEXT("[%s].%d Font:%s, file: \"%s\" not exist! Will use cache data"), ANSI_TO_TCHAR(__FUNCTION__), __LINE__, *(this->GetName()), *FontFilePathStr);
-				}
-				else
-				{
-					UE_LOG(LGUI, Error, TEXT("[%s].%d Font:%s, file: \"%s\" not exist!"), ANSI_TO_TCHAR(__FUNCTION__), __LINE__, *(this->GetName()), *FontFilePathStr);
-					return;
-				}
-			}
-
-			if (useExternalFileOrEmbedInToUAsset)
-			{
-				FFileHelper::LoadFileToArray(tempFontBinaryArray, *FontFilePathStr);
-				NewFontFace(tempFontBinaryArray);
-				if (error == 0)
-				{
-					fontBinaryArray.Empty();
-				}
+				UE_LOG(LGUI, Warning, TEXT("[%s].%d Font:%s, file: \"%s\" not exist! Will use cache data"), ANSI_TO_TCHAR(__FUNCTION__), __LINE__, *(this->GetName()), *FontFilePathStr);
 			}
 			else
 			{
-				FFileHelper::LoadFileToArray(fontBinaryArray, *FontFilePathStr);
-				NewFontFace(fontBinaryArray);
+				UE_LOG(LGUI, Error, TEXT("[%s].%d Font:%s, file: \"%s\" not exist!"), ANSI_TO_TCHAR(__FUNCTION__), __LINE__, *(this->GetName()), *FontFilePathStr);
+				return;
+			}
+		}
+
+		if (useExternalFileOrEmbedInToUAsset)
+		{
+			FFileHelper::LoadFileToArray(tempFontBinaryArray, *FontFilePathStr);
+			NewFontFace(tempFontBinaryArray);
+			if (error == 0)
+			{
+				fontBinaryArray.Empty();
 			}
 		}
 		else
-#endif	
 		{
-			if (useExternalFileOrEmbedInToUAsset)
-			{
-				auto FontFilePathStr = useRelativeFilePath ? FPaths::ProjectDir() + fontFilePath : fontFilePath;
-				if (!FPaths::FileExists(*FontFilePathStr))
-				{
-					UE_LOG(LGUI, Error, TEXT("[%s].%d Font:%s, file: \"%s\" not exist!"), ANSI_TO_TCHAR(__FUNCTION__), __LINE__, *(this->GetName()), *FontFilePathStr);
-					return;
-				}
-
-				fontBinaryArray.Empty();
-				FFileHelper::LoadFileToArray(tempFontBinaryArray, *FontFilePathStr);
-				NewFontFace(tempFontBinaryArray);
-			}
-			else
-			{
-				NewFontFace(fontBinaryArray);
-			}
+			FFileHelper::LoadFileToArray(fontBinaryArray, *FontFilePathStr);
+			NewFontFace(fontBinaryArray);
 		}
+#else
+		if (useExternalFileOrEmbedInToUAsset)
+		{
+			auto FontFilePathStr = useRelativeFilePath ? FPaths::ProjectDir() + fontFilePath : fontFilePath;
+			if (!FPaths::FileExists(*FontFilePathStr))
+			{
+				UE_LOG(LGUI, Error, TEXT("[%s].%d Font:%s, file: \"%s\" not exist!"), ANSI_TO_TCHAR(__FUNCTION__), __LINE__, *(this->GetName()), *FontFilePathStr);
+				return;
+			}
+
+			fontBinaryArray.Empty();
+			FFileHelper::LoadFileToArray(tempFontBinaryArray, *FontFilePathStr);
+			NewFontFace(tempFontBinaryArray);
+		}
+		else
+		{
+			NewFontFace(fontBinaryArray);
+		}
+#endif	
 	}
 
 	if (error)

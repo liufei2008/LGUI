@@ -157,16 +157,12 @@ bool FComponentTransformDetails::OnCanCopy( ETransformField::Type TransformField
 	{
 	case ETransformField::Location:
 		return CachedLocation.IsSet();
-		break;
 	case ETransformField::Rotation:
 		return CachedRotation.IsSet();
-		break;
 	case ETransformField::Scale:
 		return CachedScale.IsSet();
-		break;
 	default:
 		return false;
-		break;
 	}
 }
 

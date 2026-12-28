@@ -329,7 +329,6 @@ bool ActorSerializer::LoadCommonProperty(FProperty* Property, int itemType, int 
 					}
 					return true;
 				}
-				return true;
 			}
 			else if (auto interfaceProperty = CastField<FInterfaceProperty>(Property))
 			{

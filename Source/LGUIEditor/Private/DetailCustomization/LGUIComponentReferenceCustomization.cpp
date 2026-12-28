@@ -27,10 +27,9 @@ void FLGUIComponentReferenceCustomization::CustomizeHeader(TSharedRef<IPropertyH
 	PropertyUtilites = CustomizationUtils.GetPropertyUtilities();
 	FCommentNodeSet NodeSet;
 	PropertyHandle->GetOuterObjects(NodeSet);
-	for (UObject* obj : NodeSet)
+	if (NodeSet.Num() > 0)
 	{
-		bIsInWorld = obj->GetWorld() != nullptr;
-		break;
+		bIsInWorld = NodeSet[0]->GetWorld() != nullptr;
 	}
 
 	// copy all EventDelegate I'm accessing right now
